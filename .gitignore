@@ -1,0 +1,12 @@
+# secrets / local config
+.env
+
+# logs
+error*.log
+
+# python
+__pycache__/
+*.pyc
+
+# local session data
+evn_session.pkl
