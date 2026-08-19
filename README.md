@@ -11,6 +11,27 @@ readings into an InfluxDB v2 instance for Grafana.
 
 Both scripts share the same EVN account and InfluxDB credentials as `run.py`.
 
+## Table of Contents
+
+- [Configuration (`.env`)](#configuration-env)
+  - [Dependencies / setup](#dependencies--setup)
+- [InfluxDB setup (one-time)](#influxdb-setup-one-time)
+- [Data model (common to both scripts)](#data-model-common-to-both-scripts)
+  - [InfluxDB connection](#influxdb-connection)
+  - [Measurements and units](#measurements-and-units)
+  - [Timestamps](#timestamps)
+  - [Grafana panel query notes](#grafana-panel-query-notes)
+- [`run.py` — scheduled daily import](#runpy--scheduled-daily-import)
+  - [What it does, step by step](#what-it-does-step-by-step)
+  - [Helpers](#helpers)
+  - [Important behaviour / caveats](#important-behaviour--caveats)
+- [`backfill_influx.py` — historical backfill](#backfill_influxpy--historical-backfill)
+  - [Command line usage](#command-line-usage)
+  - [Data flow](#data-flow)
+  - [Failure handling](#failure-handling)
+- [Relationship between the two scripts](#relationship-between-the-two-scripts)
+- [Files in this directory](#files-in-this-directory)
+
 ## Configuration (`.env`)
 
 All credentials and connection settings live in a local `.env` file in this
