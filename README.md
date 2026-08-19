@@ -4,6 +4,15 @@ Two scripts live in this directory. They talk to the EVN smart-meter portal
 (`https://smartmeter.netz-noe.at`) via `Evn_Wrapper.py` and store the meter
 readings into an InfluxDB v2 instance for Grafana.
 
+> **Prerequisite: two metering points.** This project assumes a setup with **two
+> separate smart-meter metering points**: one for **purchase** (energy drawn from
+> the grid, `electricity-purchase`) and one for **feed-in** (energy fed back into
+> the grid, `electricity-feed-in`). This is the typical configuration for a
+> household with **photovoltaics (PV)**: surplus solar power that is not consumed
+> locally is fed into the grid and measured by the feed-in meter, while the power
+> still drawn from the grid is measured by the purchase meter. The scripts
+> import both metering points into the two corresponding InfluxDB buckets.
+
 | Script | Purpose |
 | --- | --- |
 | `run.py` | Scheduled daily import of **recent** data (yesterday + current month/year). |
